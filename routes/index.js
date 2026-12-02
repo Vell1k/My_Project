@@ -8,4 +8,8 @@ router.get('/', async function(req, res, next) {
   res.render('index', { title: 'ROCK - Легенды рока', bands: bands, counter: req.session.counter });
 });
 
+router.get('/logreg', function(req, res, next) {
+  res.render('logreg', { title: 'Вход' });
+});
+
 module.exports = router;
