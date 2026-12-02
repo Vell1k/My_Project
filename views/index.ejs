@@ -17,3 +17,25 @@
       оставляет след в душе.</p>
   </div>
 </section>
+
+<main class="bands-section">
+  <div class="container">
+    <h2 class="section-title">Легендарные группы</h2>
+    <div class="bands-grid">
+      <% bands.forEach(function(band) { %>
+        <a class="band-card" href="/bands/<%= band.nick %>">
+          <div class="band-card-image" style="background-image: url('<%= band.avatar %>');"></div>
+          <div class="band-card-info">
+            <h3><%= band.title %></h3>
+            <p class="genre"><%= band.genre %></p>
+            <ul class="songs-preview">
+              <% (band.songs || []).slice(0, 2).forEach(function(song) { %>
+                <li><%= song.name %></li>
+              <% }) %>
+            </ul>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</main>

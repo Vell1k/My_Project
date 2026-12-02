@@ -1,8 +1,10 @@
 var express = require('express');
 var router = express.Router();
+var Band = require('../models/band').Band;
 
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'ROCK - Легенды рока' });
+router.get('/', async function(req, res, next) {
+  var bands = await Band.find({}, { _id: 0, title: 1, nick: 1, genre: 1, avatar: 1, songs: 1 });
+  res.render('index', { title: 'ROCK - Легенды рока', bands: bands });
 });
 
 router.get('/arcticmonkeys', function(req, res, next) {
