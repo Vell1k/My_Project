@@ -2,6 +2,11 @@
 
 <div class="visitor-bar">
   <div class="container">
+    <% if (user) { %>
+      <span>Привет, <strong><%= user.username %></strong></span>
+    <% } else { %>
+      <span>Привет, незалогиненный пользователь. Войдите, чтобы увидеть страницы групп.</span>
+    <% } %>
     <span>Счетчик: <%= counter %></span>
   </div>
 </div>
