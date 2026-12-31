@@ -561,6 +561,19 @@ body {
     accent-color: var(--red, #e63946);
     cursor: pointer;
 }
+/* ===== КНОПКИ ПЕРЕМОТКИ ±10 ===== */
+.player-btn.skip-btn::before {
+    display: none;          /* убираем треугольник Play */
+    content: none;
+}
+
+.player-btn.skip-btn {
+    padding: 0;             /* убираем сдвиг, который был у кнопки Play */
+    font-size: 0.8rem;      /* чтобы "-10" и "+10" помещались в круг */
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    font-family: Arial, sans-serif;
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
@@ -635,8 +648,8 @@ body {
 }
 
 .theme-acdc {
-    --red: #000000;
     --orange: #cc0000;
+    --red: #000000;
 }
 
 .theme-rammstein {
@@ -852,4 +865,31 @@ body {
             #fff 0%, #fff 35%,
             transparent 35%, transparent 65%,
             #fff 65%, #fff 100%);
+}
+
+/* ===== АКТИВНАЯ (ИГРАЮЩАЯ) ПЕСНЯ ===== */
+.song-item.active {
+    border-left-color: var(--red);
+    background: #222;
+    transform: translateX(10px);
+}
+
+.song-item.active .song-name {
+    color: var(--orange);
+}
+
+.song-item.active .play-indicator {
+    opacity: 1;
+    animation: playingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes playingPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
 }

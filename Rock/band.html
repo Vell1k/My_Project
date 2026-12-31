@@ -43,7 +43,7 @@
 
     <footer class="main-footer">
         <div class="container">
-            <p>&copy; 2025 ROCK. Все права защищены.</p>
+            <p>&copy; 2026 ROCK. Все права защищены.</p>
         </div>
     </footer>
 
@@ -56,14 +56,16 @@
             <span class="player-track-name" id="playerTrackName">Выберите песню</span>
         </div>
         <div class="player-controls">
+            <button class="player-btn skip-btn" id="rewindBtn" title="Назад на 10 сек">−10</button>
             <button class="player-btn" id="playBtn" title="Воспроизвести"></button>
+            <button class="player-btn skip-btn" id="forwardBtn" title="Вперёд на 10 сек">+10</button>
             <div class="player-progress-container" id="progressContainer">
                 <div class="player-progress" id="progressBar"></div>
             </div>
             <span class="player-time" id="playerTime">0:00</span>
             <input type="range" class="player-volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
         </div>
-        <audio id="audioElement" preload="metadata"></audio>
+        <audio id="audioElement" preload="metadata" playsinline></audio>
     </div>
 
     <script src="script.js"></script>
