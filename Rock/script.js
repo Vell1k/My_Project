@@ -190,7 +190,7 @@ const bandsData = {
             { name: "Keys to the Kingdom", duration: "3:38", url: "audio/Linkin Park - Keys to the Kingdom.mp3" },
             { name: "Rebellion", duration: "3:44", url: "audio/Linkin Park - Rebellion.mp3" },
             { name: "One Step Closer", duration: "2:34", url: "audio/Linkin Park - One Step Closer.mp3" },
-            { name: "Don t Stay", duration: "3:07", url: "audio/Linkin Park - Don t Stay.mp3" }
+            { name: "Don t Stay", duration: "3:07", url: "audio/Linkin Park - Don t Stay.m4a" }
         ],
         albums: [
             { name: "Hybrid Theory", year: "2000", cover: "albums/hybrid-theory.jpg" },
