@@ -681,15 +681,24 @@ body {
         text-align: right;
     }
 
-    /* Кнопки −10 / Play / +10 */
+    /* Кнопки −10 / Play / +10 — вытянутые в ширину */
     .player-btn {
-        width: 42px;
-        height: 42px;
+        flex: 1 1 0;            /* делят всю ширину строки поровну */
+        width: auto;            /* убираем фиксированную 42px */
+        height: 44px;           /* высота под палец */
+        border-radius: 999px;   /* форма капсулы вместо круга */
+        padding: 0;
         font-size: 1.05rem;
     }
 
+    /* Кнопка Play чуть шире остальных (по желанию) */
+    .player-btn:not(.skip-btn) {
+        flex: 1.4 1 0;
+    }
+
     .player-btn.skip-btn {
-        font-size: 0.72rem;
+        flex: 1 1 0;
+        font-size: 0.78rem;
     }
 
     .player-volume {
