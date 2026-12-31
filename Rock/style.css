@@ -599,6 +599,10 @@ body {
         font-size: 1rem;
     }
 
+    .band-hero {
+        background-attachment: scroll;
+    }
+
     .bands-grid {
         grid-template-columns: 1fr;
     }
@@ -611,28 +615,103 @@ body {
         font-size: 1rem;
     }
 
-    .albums-grid {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    /* Чтобы последние песни не уходили под плеер */
+    body.band-page .band-content {
+        padding-bottom: 190px;
     }
 
+    /* ===== МОБИЛЬНЫЙ ПЛЕЕР ===== */
     .audio-player {
-        flex-direction: column;
-        gap: 10px;
-        padding: 12px 15px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "vinyl info"
+            "controls controls";
+        align-items: center;
+        gap: 8px 10px;
+        padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+        border-top-width: 2px;
+    }
+
+    /* Пластинка — маленькая, в одной строке с названием */
+    .vinyl {
+        grid-area: vinyl;
+        width: 34px;
+        height: 34px;
+    }
+
+    .vinyl-center {
+        width: 13px;
+        height: 13px;
     }
 
     .player-info {
-        min-width: auto;
+        grid-area: info;
+        min-width: 0;
         width: 100%;
-        text-align: center;
+        text-align: left;
+    }
+
+    .player-track-name {
+        font-size: 0.88rem;
     }
 
     .player-controls {
+        grid-area: controls;
         width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px 10px;
+    }
+
+    /* Прогресс-бар и время — отдельной строкой сверху, на всю ширину */
+    .player-progress-container {
+        order: -2;
+        flex: 1 1 calc(100% - 48px);
+        height: 8px;
+        border-radius: 4px;
+    }
+
+    .player-time {
+        order: -1;
+        min-width: 34px;
+        font-size: 0.78rem;
+        text-align: right;
+    }
+
+    /* Кнопки −10 / Play / +10 */
+    .player-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 1.05rem;
+    }
+
+    .player-btn.skip-btn {
+        font-size: 0.72rem;
     }
 
     .player-volume {
         display: none;
+    }
+
+    /* Убираем сдвиг карточки песни на мобильном */
+    .song-item:hover,
+    .song-item.active {
+        transform: none;
+    }
+}
+
+/* Отключаем hover-свечение на тач-устройствах (iPad/телефон) */
+@media (hover: none) {
+    .player-btn:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .band-card:hover {
+        transform: none;
     }
 }
 
